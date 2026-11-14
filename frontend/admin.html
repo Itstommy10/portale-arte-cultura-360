@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area operatore - Portale Arte & Cultura 360</title>
+    <link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+    <header>
+        <h1>Portale Arte & Cultura 360</h1>
+        <nav>
+            <a href="index.html">Eventi</a>
+            <a href="catalogo.html">Catalogo</a>
+            <a href="mie-prenotazioni.html">Le mie prenotazioni</a>
+            <a href="admin.html">Area operatore</a>
+            <a href="accesso.html">Accesso</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Area operatore</h2>
+        <h3>Statistiche</h3>
+        <div id="statistiche">Caricamento...</div>
+        <h3>Nuovo evento</h3>
+        <form id="form-evento" class="card">
+            <input type="text" id="titolo" placeholder="Titolo" required><br>
+            <input type="text" id="descrizione" placeholder="Descrizione"><br>
+            <select id="tipo">
+                <option value="visita">visita</option>
+                <option value="laboratorio">laboratorio</option>
+                <option value="conferenza">conferenza</option>
+            </select><br>
+            <input type="text" id="data_ora" placeholder="AAAA-MM-GG HH:MM" required><br>
+            <input type="number" id="posti_totali" placeholder="Posti" required><br>
+            <input type="number" id="prezzo" placeholder="Prezzo" step="0.50" value="0"><br>
+            <button type="submit">Crea evento</button>
+        </form>
+        <p id="messaggio"></p>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

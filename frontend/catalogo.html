@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogo - Portale Arte & Cultura 360</title>
+    <link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+    <header>
+        <h1>Portale Arte & Cultura 360</h1>
+        <nav>
+            <a href="index.html">Eventi</a>
+            <a href="catalogo.html">Catalogo</a>
+            <a href="mie-prenotazioni.html">Le mie prenotazioni</a>
+            <a href="admin.html">Area operatore</a>
+            <a href="accesso.html">Accesso</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Catalogo</h2>
+        <input type="text" id="cerca" placeholder="Cerca per titolo o autore">
+        <button id="btn-cerca">Cerca</button>
+        <div id="lista-opere">Caricamento...</div>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/catalogo.js"></script>
+</body>
+</html>

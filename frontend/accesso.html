@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accesso - Portale Arte & Cultura 360</title>
+    <link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+    <header>
+        <h1>Portale Arte & Cultura 360</h1>
+        <nav>
+            <a href="index.html">Eventi</a>
+            <a href="catalogo.html">Catalogo</a>
+            <a href="mie-prenotazioni.html">Le mie prenotazioni</a>
+            <a href="admin.html">Area operatore</a>
+            <a href="accesso.html">Accesso</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Entra</h2>
+        <form id="form-login" class="card">
+            <label>Email <input type="email" id="email" required></label><br>
+            <label>Password <input type="password" id="password" required></label><br>
+            <button type="submit">Accedi</button>
+        </form>
+        <p id="messaggio"></p>
+
+        <h2>Non hai un account?</h2>
+        <form id="form-registrazione" class="card">
+            <label>Nome <input type="text" id="nome-reg" required></label><br>
+            <label>Email <input type="email" id="email-reg" required></label><br>
+            <label>Password <input type="password" id="password-reg" required></label><br>
+            <button type="submit">Registrati</button>
+        </form>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/accesso.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dettaglio evento - Portale Arte & Cultura 360</title>
+    <link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+    <header>
+        <h1>Portale Arte & Cultura 360</h1>
+        <nav>
+            <a href="index.html">Eventi</a>
+            <a href="catalogo.html">Catalogo</a>
+            <a href="mie-prenotazioni.html">Le mie prenotazioni</a>
+            <a href="admin.html">Area operatore</a>
+            <a href="accesso.html">Accesso</a>
+        </nav>
+    </header>
+    <main>
+        <div id="dettaglio">Caricamento...</div>
+        <form id="form-prenota" style="display:none">
+            <label>Persone <input type="number" id="persone" value="1" min="1"></label>
+            <button type="submit">Prenota</button>
+        </form>
+        <p id="messaggio"></p>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/eventi.js"></script>
+</body>
+</html>
