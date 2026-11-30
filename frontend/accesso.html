@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
@@ -7,33 +7,123 @@
     <link rel="stylesheet" href="css/stile.css">
 </head>
 <body>
-    <header>
-        <h1>Portale Arte & Cultura 360</h1>
-        <nav>
-            <a href="index.html">Eventi</a>
-            <a href="catalogo.html">Catalogo</a>
-            <a href="mie-prenotazioni.html">Le mie prenotazioni</a>
-            <a href="admin.html">Area operatore</a>
-            <a href="accesso.html">Accesso</a>
-        </nav>
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="site-title">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                Portale Arte & Cultura 360
+            </a>
+            <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false" aria-controls="main-nav">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Navigazione principale">
+                <a href="index.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Eventi</a>
+                <a href="catalogo.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Catalogo</a>
+                <a href="mie-prenotazioni.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Le mie prenotazioni</a>
+                <a href="admin.html" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>Area operatore</a>
+                <a href="accesso.html" class="nav-link is-active" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>Accesso</a>
+            </nav>
+        </div>
     </header>
-    <main>
-        <h2>Entra</h2>
-        <form id="form-login" class="card">
-            <label>Email <input type="email" id="email" required></label><br>
-            <label>Password <input type="password" id="password" required></label><br>
-            <button type="submit">Accedi</button>
-        </form>
-        <p id="messaggio"></p>
 
-        <h2>Non hai un account?</h2>
-        <form id="form-registrazione" class="card">
-            <label>Nome <input type="text" id="nome-reg" required></label><br>
-            <label>Email <input type="email" id="email-reg" required></label><br>
-            <label>Password <input type="password" id="password-reg" required></label><br>
-            <button type="submit">Registrati</button>
-        </form>
+    <main class="container" style="flex: 1; padding-top: 40px; padding-bottom: 48px; display: flex; justify-content: center; align-items: flex-start;">
+        <div style="width: 100%; max-width: 440px;">
+            <!-- Card Login (visibile di default) -->
+            <div id="box-login" class="card" style="padding: 32px;">
+                <h1 class="page-title" style="font-size: 1.75rem; margin-bottom: 6px;">Accedi</h1>
+                <p class="page-subtitle" style="font-size: 0.95rem; margin-bottom: 24px;">Inserisci le tue credenziali per entrare nel portale.</p>
+
+                <form id="form-login" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email</label>
+                        <input type="email" id="email" name="email" class="form-input" placeholder="mario@test.it" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <input type="password" id="password" name="password" class="form-input" placeholder="La tua password" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" style="margin-top: 12px;">Accedi</button>
+                </form>
+
+                <div id="messaggio-login" style="margin-top: 16px;"></div>
+
+                <p style="text-align: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--muted);">
+                    Non hai un account? <a href="#" id="mostra-registrazione" style="font-weight: 600;">Registrati</a>
+                </p>
+            </div>
+
+            <!-- Card Registrazione (nascosta di default, alternata al click) -->
+            <div id="box-registrazione" class="card" style="padding: 32px; display: none;">
+                <h1 class="page-title" style="font-size: 1.75rem; margin-bottom: 6px;">Registrati</h1>
+                <p class="page-subtitle" style="font-size: 0.95rem; margin-bottom: 24px;">Crea un nuovo account per prenotare visite ed eventi.</p>
+
+                <form id="form-registrazione" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="nome-reg">Nome e cognome</label>
+                        <input type="text" id="nome-reg" name="nome" class="form-input" placeholder="Mario Rossi" required autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="email-reg">Email</label>
+                        <input type="email" id="email-reg" name="email" class="form-input" placeholder="mario@test.it" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="telefono-reg">Numero di telefono</label>
+                        <input type="tel" id="telefono-reg" name="telefono" class="form-input" placeholder="Es. +39 333 1234567" autocomplete="tel">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="password-reg">Password</label>
+                        <input type="password" id="password-reg" name="password" class="form-input" placeholder="Almeno 6 caratteri" required minlength="6" autocomplete="new-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" style="margin-top: 12px;">Crea account</button>
+                </form>
+
+                <div id="messaggio-reg" style="margin-top: 16px;"></div>
+
+                <p style="text-align: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--muted);">
+                    Hai già un account? <a href="#" id="mostra-login" style="font-weight: 600;">Torna al login</a>
+                </p>
+            </div>
+
+            <!-- Card Verifica codice email -->
+            <div id="box-verifica" class="card" style="padding: 32px; display: none;">
+                <h1 class="page-title" style="font-size: 1.6rem; margin-bottom: 6px;">Verifica la tua email</h1>
+                <p class="page-subtitle" style="font-size: 0.9rem; margin-bottom: 16px;">Inserisci il codice a 6 cifre inviato alla tua email per attivare l'account.</p>
+                <div id="debug-codice-box" class="alert alert-info" style="display: none; margin-bottom: 14px;"></div>
+
+                <form id="form-verifica" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="email-verifica">Email</label>
+                        <input type="email" id="email-verifica" class="form-input" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="codice-verifica">Codice a 6 cifre</label>
+                        <input type="text" id="codice-verifica" class="form-input" maxlength="6" placeholder="123456" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" style="margin-top: 12px;">Conferma codice</button>
+                </form>
+                <div id="messaggio-verifica" style="margin-top: 14px;"></div>
+            </div>
+        </div>
     </main>
+
+    <footer class="site-footer" style="padding: 24px 0;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.875rem; color: var(--muted);">
+            <p>&copy; 2025 Portale Arte & Cultura 360 - Progetto Museo Civico</p>
+            <div style="display: flex; gap: 16px;">
+                <a href="index.html" style="color: var(--text-secondary);">Eventi</a>
+                <a href="catalogo.html" style="color: var(--text-secondary);">Catalogo</a>
+                <a href="mie-prenotazioni.html" style="color: var(--text-secondary);">Prenotazioni</a>
+                <a href="admin.html" style="color: var(--text-secondary);">Operatore</a>
+            </div>
+        </div>
+    </footer>
+
     <script src="js/api.js"></script>
     <script src="js/accesso.js"></script>
 </body>
