@@ -8,3 +8,8 @@
 venv/
 .venv/
 *.log
+
+# File locali sensibili o di lavoro
+backend/smtp_config.json
+frontend/uploads/*
+diario.md
