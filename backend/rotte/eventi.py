@@ -1,4 +1,4 @@
-﻿from flask import Blueprint, jsonify, request, session
+from flask import Blueprint, jsonify, request, session
 from database import get_db, chiudi_db
 from modelli.evento import Evento
 
@@ -33,8 +33,12 @@ def crea():
     d = request.get_json()
     conn = get_db()
     try:
-        nuovo = Evento.crea(conn, d["titolo"], d.get("descrizione"), d["tipo"],
-                            d["data_ora"], d["posti_totali"], d.get("prezzo", 0))
+        nuovo = Evento.crea(
+            conn, d["titolo"], d.get("descrizione"), d["tipo"],
+            d["data_ora"], d["posti_totali"], d.get("prezzo", 0),
+            d.get("luogo"), d.get("indirizzo"), d.get("lat"), d.get("lng"),
+            d.get("immagine")
+        )
         conn.commit()
         return jsonify({"id": nuovo}), 201
     finally:
@@ -49,8 +53,12 @@ def modifica(id_evento):
     try:
         if Evento.cerca(conn, id_evento) is None:
             return jsonify({"errore": "evento non trovato"}), 404
-        Evento.modifica(conn, id_evento, d["titolo"], d.get("descrizione"), d["tipo"],
-                        d["data_ora"], d["posti_totali"], d.get("prezzo", 0))
+        Evento.modifica(
+            conn, id_evento, d["titolo"], d.get("descrizione"), d["tipo"],
+            d["data_ora"], d["posti_totali"], d.get("prezzo", 0),
+            d.get("luogo"), d.get("indirizzo"), d.get("lat"), d.get("lng"),
+            d.get("immagine")
+        )
         conn.commit()
         return jsonify({"ok": True})
     finally:
