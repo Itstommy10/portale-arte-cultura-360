@@ -1,42 +1,465 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Area operatore - Portale Arte & Cultura 360</title>
+    <title>Area Operatore - Portale Arte & Cultura 360</title>
     <link rel="stylesheet" href="css/stile.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
 </head>
 <body>
-    <header>
-        <h1>Portale Arte & Cultura 360</h1>
-        <nav>
-            <a href="index.html">Eventi</a>
-            <a href="catalogo.html">Catalogo</a>
-            <a href="mie-prenotazioni.html">Le mie prenotazioni</a>
-            <a href="admin.html">Area operatore</a>
-            <a href="accesso.html">Accesso</a>
-        </nav>
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="site-title">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                Portale Arte & Cultura 360
+            </a>
+            <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false" aria-controls="main-nav">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Navigazione principale">
+                <a href="index.html" class="nav-link">Eventi</a>
+                <a href="catalogo.html" class="nav-link">Catalogo</a>
+                <a href="mie-prenotazioni.html" class="nav-link">Le mie prenotazioni</a>
+                <a href="admin.html" class="nav-link is-active" aria-current="page">Area operatore</a>
+                <button type="button" id="btn-logout" class="btn btn-secondary btn-sm">Esci</button>
+            </nav>
+        </div>
     </header>
-    <main>
-        <h2>Area operatore</h2>
-        <h3>Statistiche</h3>
-        <div id="statistiche">Caricamento...</div>
-        <h3>Nuovo evento</h3>
-        <form id="form-evento" class="card">
-            <input type="text" id="titolo" placeholder="Titolo" required><br>
-            <input type="text" id="descrizione" placeholder="Descrizione"><br>
-            <select id="tipo">
-                <option value="visita">visita</option>
-                <option value="laboratorio">laboratorio</option>
-                <option value="conferenza">conferenza</option>
-            </select><br>
-            <input type="text" id="data_ora" placeholder="AAAA-MM-GG HH:MM" required><br>
-            <input type="number" id="posti_totali" placeholder="Posti" required><br>
-            <input type="number" id="prezzo" placeholder="Prezzo" step="0.50" value="0"><br>
-            <button type="submit">Crea evento</button>
-        </form>
-        <p id="messaggio"></p>
+
+    <main class="container" style="flex: 1;">
+        <!-- Avviso se non loggato come operatore -->
+        <section id="avviso-accesso" class="card" style="display: none; max-width: 520px; margin: 40px auto; padding: 32px; text-align: center;">
+            <h1 class="page-title" style="font-size: 1.5rem; margin-bottom: 8px;">Area riservata agli operatori</h1>
+            <p class="page-subtitle" style="font-size: 0.95rem; margin-bottom: 20px;">Per accedere al pannello CRM e gestire eventi, catalogo e utenti iscritti devi accedere con un account operatore.</p>
+            <a href="accesso.html" class="btn btn-primary">Vai alla pagina di accesso</a>
+        </section>
+
+        <!-- CRM Operatore con sidebar verticale a sinistra (nascosto finche' non verificato il ruolo operatore) -->
+        <div id="pannello-operatore" class="crm-layout" style="display: none;">
+            <aside class="crm-sidebar" aria-label="Menu operatore">
+                <button type="button" id="crm-mobile-toggle" class="btn btn-secondary btn-sm crm-mobile-toggle">Menu CRM &#9662;</button>
+                <div id="crm-sidebar-body" class="crm-sidebar-body">
+                <div class="crm-sidebar-title">Dashboard</div>
+                <nav class="crm-menu" style="margin-bottom: 10px;">
+                    <button type="button" class="crm-menu-btn is-active" data-target="sezione-panoramica">Panoramica KPI</button>
+                    <button type="button" class="crm-menu-btn" data-target="sezione-grafici">Grafici</button>
+                </nav>
+
+                <div class="crm-sidebar-title">Eventi</div>
+                <nav class="crm-menu" style="margin-bottom: 10px;">
+                    <button type="button" class="crm-menu-btn" data-target="sezione-prenotazioni">Prenotazioni e CSV</button>
+                    <button type="button" class="crm-menu-btn" data-target="sezione-richieste">Richieste modifica</button>
+                    <button type="button" class="crm-menu-btn" data-target="sezione-eventi">Elenco eventi</button>
+                    <button type="button" class="crm-menu-btn" data-target="sezione-nuovo-evento">Nuovo evento</button>
+                </nav>
+
+                <div class="crm-sidebar-title">Catalogo</div>
+                <nav class="crm-menu" style="margin-bottom: 10px;">
+                    <button type="button" class="crm-menu-btn" data-target="sezione-opere">Elenco opere</button>
+                    <button type="button" class="crm-menu-btn" data-target="sezione-nuova-opera">Nuova opera</button>
+                </nav>
+
+                <div class="crm-sidebar-title">Utenti e Report</div>
+                <nav class="crm-menu" style="margin-bottom: 10px;">
+                    <button type="button" class="crm-menu-btn" data-target="sezione-utenti">Utenti iscritti</button>
+                    <button type="button" class="crm-menu-btn" data-target="sezione-recensioni">Recensioni</button>
+                    <button type="button" class="crm-menu-btn" data-target="sezione-statistiche">Report tabelle</button>
+                </nav>
+
+                <div class="crm-sidebar-title">Sistema</div>
+                <nav class="crm-menu">
+                    <button type="button" class="crm-menu-btn" data-target="sezione-email">Email SMTP</button>
+                </nav>
+                </div>
+            </aside>
+
+            <div class="crm-content">
+                <!-- SEZIONE 1: PANORAMICA E GRAFICI -->
+                <section id="sezione-panoramica" class="crm-section is-active">
+                    <header class="page-header" style="margin-bottom: 16px;">
+                        <h1 class="page-title" style="font-size: 1.55rem;">Panoramica operatore</h1>
+                        <p class="page-subtitle" style="font-size: 0.9rem;">Riepilogo prenotazioni, visitatori, incassi e recensioni</p>
+                    </header>
+
+                    <div class="grid grid-4 mb-4">
+                        <div class="card"><div class="card-body">
+                            <span class="text-xs text-muted" style="text-transform: uppercase; font-weight: 600;">Prenotazioni <span title="Conteggio totale di tutte le prenotazioni registrate (confermate + annullate)." style="cursor: pointer; display: inline-flex; vertical-align: middle; margin-left: 3px; opacity: 0.7;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span></span>
+                            <h2 id="stat-prenotazioni" style="font-size: 1.5rem; margin: 4px 0 0;">--</h2>
+                        </div></div>
+                        <div class="card"><div class="card-body">
+                            <span class="text-xs text-muted" style="text-transform: uppercase; font-weight: 600;">Visitatori <span title="Formula: somma del numero di persone di tutte le prenotazioni confermate." style="cursor: pointer; display: inline-flex; vertical-align: middle; margin-left: 3px; opacity: 0.7;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span></span>
+                            <h2 id="stat-visitatori" style="font-size: 1.5rem; margin: 4px 0 0;">--</h2>
+                        </div></div>
+                        <div class="card"><div class="card-body">
+                            <span class="text-xs text-muted" style="text-transform: uppercase; font-weight: 600;">Incassi stimati <span title="Formula: somma di (numero persone × prezzo evento) per le prenotazioni confermate." style="cursor: pointer; display: inline-flex; vertical-align: middle; margin-left: 3px; opacity: 0.7;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span></span>
+                            <h2 id="stat-incassi" style="font-size: 1.5rem; margin: 4px 0 0;">--</h2>
+                        </div></div>
+                        <div class="card"><div class="card-body">
+                            <span class="text-xs text-muted" style="text-transform: uppercase; font-weight: 600;">Recensioni <span title="Totale feedback ricevuti e media aritmetica dei voti (da 1 a 5 stelle)." style="cursor: pointer; display: inline-flex; vertical-align: middle; margin-left: 3px; opacity: 0.7;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span></span>
+                            <h2 id="stat-recensioni" style="font-size: 1.5rem; margin: 4px 0 0;">--</h2>
+                        </div></div>
+                        <div class="card"><div class="card-body">
+                            <span class="text-xs text-muted" style="text-transform: uppercase; font-weight: 600;">Riempimento medio <span title="Formula: (totale posti occupati / totale posti disponibili sugli eventi attivi) × 100." style="cursor: pointer; display: inline-flex; vertical-align: middle; margin-left: 3px; opacity: 0.7;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span></span>
+                            <h2 id="stat-riempimento" style="font-size: 1.5rem; margin: 4px 0 0;">--</h2>
+                        </div></div>
+                        <div class="card"><div class="card-body">
+                            <span class="text-xs text-muted" style="text-transform: uppercase; font-weight: 600;">Cancellazioni <span title="Formula: (prenotazioni annullate / prenotazioni totali) × 100." style="cursor: pointer; display: inline-flex; vertical-align: middle; margin-left: 3px; opacity: 0.7;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span></span>
+                            <h2 id="stat-cancellazione" style="font-size: 1.5rem; margin: 4px 0 0;">--</h2>
+                        </div></div>
+                        <div class="card"><div class="card-body">
+                            <span class="text-xs text-muted" style="text-transform: uppercase; font-weight: 600;">Eventi attivi <span title="Conteggio degli eventi attualmente attivi in calendario (attivo = 1)." style="cursor: pointer; display: inline-flex; vertical-align: middle; margin-left: 3px; opacity: 0.7;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span></span>
+                            <h2 id="stat-eventi" style="font-size: 1.5rem; margin: 4px 0 0;">--</h2>
+                        </div></div>
+                        <div class="card"><div class="card-body">
+                            <span class="text-xs text-muted" style="text-transform: uppercase; font-weight: 600;">Utenti iscritti <span title="Conteggio totale degli account registrati sulla piattaforma (visitatori + operatori)." style="cursor: pointer; display: inline-flex; vertical-align: middle; margin-left: 3px; opacity: 0.7;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span></span>
+                            <h2 id="stat-utenti" style="font-size: 1.5rem; margin: 4px 0 0;">--</h2>
+                        </div></div>
+                        <div class="card"><div class="card-body">
+                            <span class="text-xs text-muted" style="text-transform: uppercase; font-weight: 600;">Utenti online <span title="Numero di visitatori o utenti autenticati attivi negli ultimi 5 minuti." style="cursor: pointer; display: inline-flex; vertical-align: middle; margin-left: 3px; opacity: 0.7;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span></span>
+                            <h2 id="stat-online" style="font-size: 1.5rem; margin: 4px 0 0; color: var(--success);">--</h2>
+                        </div></div>
+                    </div>
+
+                    <div id="avviso-quasi-pieni" style="display: none; margin-bottom: 16px;"></div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 style="font-size: 1rem; margin-bottom: 12px;">Utenti online in tempo reale (ultime rilevazioni)</h3>
+                            <div class="chart-box"><canvas id="grafico-online"></canvas></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SEZIONE GRAFICI -->
+                <section id="sezione-grafici" class="crm-section">
+                    <header class="page-header" style="margin-bottom: 16px;">
+                        <h1 class="page-title" style="font-size: 1.55rem;">Grafici e andamento</h1>
+                        <p class="page-subtitle" style="font-size: 0.9rem;">Riempimento eventi, stati prenotazioni, trend mensile e incassi</p>
+                    </header>
+                    <div class="grid grid-2 mb-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h3 style="font-size: 1rem; margin-bottom: 12px;">Posti occupati vs totali per evento</h3>
+                                <div class="chart-box"><canvas id="grafico-riempimento"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-body">
+                                <h3 style="font-size: 1rem; margin-bottom: 12px;">Prenotazioni per stato</h3>
+                                <div class="chart-box"><canvas id="grafico-stati"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-2">
+                        <div class="card">
+                            <div class="card-body">
+                                <h3 style="font-size: 1rem; margin-bottom: 12px;">Andamento prenotazioni per mese</h3>
+                                <div class="chart-box"><canvas id="grafico-mesi"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-body">
+                                <h3 style="font-size: 1rem; margin-bottom: 12px;">Incassi per tipologia (€)</h3>
+                                <div class="chart-box"><canvas id="grafico-incassi-tipo"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SEZIONE PRENOTAZIONI E EXPORT CSV -->
+                <section id="sezione-prenotazioni" class="crm-section">
+                    <div class="card">
+                        <div class="card-body">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
+                                <h2 class="card-title" style="margin: 0;">Elenco prenotazioni (Check-in)</h2>
+                                <button type="button" id="btn-esporta-csv" class="btn btn-primary btn-sm">Esporta CSV</button>
+                            </div>
+                            <div id="lista-prenotazioni-admin"></div>
+                            <div id="pag-prenotazioni-admin" style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SEZIONE RICHIESTE MODIFICA PRENOTAZIONE -->
+                <section id="sezione-richieste" class="crm-section">
+                    <div class="card">
+                        <div class="card-body">
+                            <h2 class="card-title" style="margin-bottom: 12px;">Richieste di modifica prenotazione</h2>
+                            <p class="text-sm text-muted" style="margin-bottom: 16px;">Rispondi, accetta (aggiorna automaticamente i posti) o rifiuta le richieste dei visitatori.</p>
+                            <div id="lista-richieste-admin"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SEZIONE 2: NUOVO EVENTO CON MAPPA A DESTRA -->
+                <section id="sezione-nuovo-evento" class="crm-section">
+                    <div class="eventi-layout con-mappa">
+                        <div class="card">
+                            <div class="card-body">
+                                <h2 class="card-title" style="margin-bottom: 16px;">Crea nuovo evento</h2>
+                                <div id="messaggio-evento"></div>
+
+                                <form id="form-evento" novalidate>
+                                    <div class="grid grid-2">
+                                        <div class="form-group">
+                                            <label class="form-label" for="titolo">Titolo evento *</label>
+                                            <input type="text" id="titolo" name="titolo" class="form-input" required placeholder="Es. Visita guidata al Rinascimento">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="tipo">Tipologia *</label>
+                                            <select id="tipo" name="tipo" class="form-input" required>
+                                                <option value="visita">Visita guidata</option>
+                                                <option value="laboratorio">Laboratorio</option>
+                                                <option value="conferenza">Conferenza</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-3">
+                                        <div class="form-group">
+                                            <label class="form-label" for="data_ora">Data e ora *</label>
+                                            <input type="datetime-local" id="data_ora" name="data_ora" class="form-input" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="posti_totali">Posti totali *</label>
+                                            <input type="number" id="posti_totali" name="posti_totali" class="form-input" required min="1" max="500" value="25">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="prezzo">Prezzo (€) *</label>
+                                            <input type="number" id="prezzo" name="prezzo" class="form-input" step="0.50" required min="0" value="0">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="descrizione">Descrizione *</label>
+                                        <textarea id="descrizione" name="descrizione" class="form-input" rows="3" required placeholder="Descrivi l'evento..."></textarea>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="immagine-evento">Copertina evento (opzionale)</label>
+                                        <input type="file" id="immagine-evento" accept="image/*" class="form-input" style="padding: 6px;">
+                                    </div>
+
+                                    <div class="grid grid-2">
+                                        <div class="form-group">
+                                            <label class="form-label" for="luogo">Luogo / Sede</label>
+                                            <input type="text" id="luogo" name="luogo" class="form-input" placeholder="Es. Museo Civico - Sala 2">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="indirizzo">Indirizzo</label>
+                                            <input type="text" id="indirizzo" name="indirizzo" class="form-input" placeholder="Es. Via Roma 10, Roma">
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-3">
+                                        <div class="form-group">
+                                            <label class="form-label" for="lat">Latitudine GPS</label>
+                                            <input type="number" id="lat" name="lat" class="form-input" step="0.000001" placeholder="41.9028">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="lng">Longitudine GPS</label>
+                                            <input type="number" id="lng" name="lng" class="form-input" step="0.000001" placeholder="12.4964">
+                                        </div>
+                                        <div class="form-group" style="display: flex; align-items: flex-end;">
+                                            <button type="button" id="btn-mia-posizione" class="btn btn-secondary" style="width: 100%;">Posizione GPS</button>
+                                        </div>
+                                    </div>
+
+                                    <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px;">
+                                        <button type="reset" class="btn btn-secondary">Pulisci</button>
+                                        <button type="submit" class="btn btn-primary">Salva evento</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Mappa GPS fissa nella colonna destra -->
+                        <aside class="eventi-colonna-mappa">
+                            <div class="card" style="padding: 12px;">
+                                <h3 style="font-size: 1rem; margin-bottom: 6px;">Posizione sulla mappa</h3>
+                                <p class="text-xs text-muted" style="margin-bottom: 10px;">Clicca un punto sulla mappa per compilare latitudine e longitudine.</p>
+                                <div id="map-picker" class="map-container" style="height: 440px;"></div>
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+
+                <!-- SEZIONE 3: DATATABLE EVENTI -->
+                <section id="sezione-eventi" class="crm-section">
+                    <div class="card">
+                        <div class="card-body">
+                            <h2 class="card-title" style="margin-bottom: 12px;">Gestione eventi</h2>
+                            <div class="toolbar" style="margin-bottom: 16px;">
+                                <div class="toolbar-group">
+                                    <input type="search" id="dt-eventi-cerca" class="form-input" style="max-width: 220px; height: 36px;" placeholder="Cerca titolo o sede...">
+                                    <select id="dt-eventi-tipo" class="toolbar-select">
+                                        <option value="">Tutti i tipi</option>
+                                        <option value="visita">Visita</option>
+                                        <option value="laboratorio">Laboratorio</option>
+                                        <option value="conferenza">Conferenza</option>
+                                    </select>
+                                    <select id="dt-eventi-ordina" class="toolbar-select">
+                                        <option value="data-asc">Data crescente</option>
+                                        <option value="data-desc">Data decrescente</option>
+                                        <option value="titolo-asc">Titolo A-Z</option>
+                                        <option value="prezzo-desc">Prezzo decrescente</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="lista-eventi-admin"></div>
+                            <div id="pag-eventi-admin" style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SEZIONE NUOVA OPERA -->
+                <section id="sezione-nuova-opera" class="crm-section">
+                    <div class="card">
+                        <div class="card-body">
+                            <h2 class="card-title" style="margin-bottom: 12px;">Aggiungi nuova opera</h2>
+                            <form id="form-opera">
+                                <div class="grid grid-4">
+                                    <div class="form-group"><label class="form-label" for="op-titolo">Titolo *</label><input type="text" id="op-titolo" class="form-input" required></div>
+                                    <div class="form-group"><label class="form-label" for="op-autore">Autore</label><input type="text" id="op-autore" class="form-input"></div>
+                                    <div class="form-group"><label class="form-label" for="op-anno">Anno</label><input type="number" id="op-anno" class="form-input"></div>
+                                    <div class="form-group"><label class="form-label" for="op-sala">Sala</label><input type="text" id="op-sala" class="form-input" placeholder="Es. Sala 7"></div>
+                                </div>
+                                <div class="grid grid-2">
+                                    <div class="form-group"><label class="form-label" for="op-descrizione">Descrizione</label><input type="text" id="op-descrizione" class="form-input"></div>
+                                    <div class="form-group"><label class="form-label" for="immagine-opera">Copertina opera</label><input type="file" id="immagine-opera" accept="image/*" class="form-input" style="padding: 6px;"></div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-sm">Salva opera</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SEZIONE DATATABLE CATALOGO OPERE -->
+                <section id="sezione-opere" class="crm-section">
+                    <div class="card">
+                        <div class="card-body">
+                            <h2 class="card-title" style="margin-bottom: 12px;">Gestione catalogo opere</h2>
+                            <div class="toolbar" style="margin-bottom: 16px;">
+                                <div class="toolbar-group">
+                                    <input type="search" id="dt-opere-cerca" class="form-input" style="max-width: 220px; height: 36px;" placeholder="Cerca titolo o autore...">
+                                    <select id="dt-opere-sala" class="toolbar-select">
+                                        <option value="">Tutte le sale</option>
+                                    </select>
+                                    <select id="dt-opere-ordina" class="toolbar-select">
+                                        <option value="titolo-asc">Titolo A-Z</option>
+                                        <option value="autore-asc">Autore A-Z</option>
+                                        <option value="anno-asc">Anno crescente</option>
+                                        <option value="anno-desc">Anno decrescente</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="lista-opere-admin"></div>
+                            <div id="pag-opere-admin" style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SEZIONE 5: UTENTI ISCRITTI -->
+                <section id="sezione-utenti" class="crm-section">
+                    <div class="card">
+                        <div class="card-body">
+                            <h2 class="card-title" style="margin-bottom: 12px;">Utenti iscritti</h2>
+                            <div class="toolbar" style="margin-bottom: 16px;">
+                                <div class="toolbar-group">
+                                    <input type="search" id="dt-utenti-cerca" class="form-input" style="max-width: 240px; height: 36px;" placeholder="Cerca nome o email...">
+                                    <select id="dt-utenti-ruolo" class="toolbar-select">
+                                        <option value="">Tutti i ruoli</option>
+                                        <option value="visitatore">Visitatore</option>
+                                        <option value="operatore">Operatore</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="lista-utenti-admin"></div>
+                            <div id="pag-utenti-admin" style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SEZIONE REPORT STATISTICHE -->
+                <section id="sezione-statistiche" class="crm-section">
+                    <div class="card">
+                        <div class="card-body">
+                            <h2 class="card-title" style="margin-bottom: 12px;">Report statistiche</h2>
+                            <div id="stato-statistiche" class="page-loader">
+                                <div class="spinner"></div>
+                                <p>Caricamento statistiche...</p>
+                            </div>
+                            <div id="contenuto-statistiche" style="display: none;"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SEZIONE RECENSIONI -->
+                <section id="sezione-recensioni" class="crm-section">
+                    <div class="card">
+                        <div class="card-body">
+                            <h2 class="card-title" style="margin-bottom: 12px;">Ultime recensioni ricevute</h2>
+                            <div id="lista-recensioni-admin"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SEZIONE EMAIL SMTP -->
+                <section id="sezione-email" class="crm-section">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h2 class="card-title" style="margin-bottom: 8px;">Configurazione server SMTP</h2>
+                            <p class="text-sm text-muted" style="margin-bottom: 16px;">Imposta i parametri SMTP direttamente da qui. Se lasciati vuoti, le email vengono simulate in console.</p>
+                            <form id="form-smtp-config">
+                                <div class="grid grid-3">
+                                    <div class="form-group"><label class="form-label" for="smtp-host">Host SMTP</label><input type="text" id="smtp-host" class="form-input" placeholder="Es. smtp.gmail.com"></div>
+                                    <div class="form-group"><label class="form-label" for="smtp-port">Porta</label><input type="number" id="smtp-port" class="form-input" value="587"></div>
+                                    <div class="form-group"><label class="form-label" for="smtp-from">Mittente (From)</label><input type="email" id="smtp-from" class="form-input" placeholder="noreply@museocivico.it"></div>
+                                </div>
+                                <div class="grid grid-2">
+                                    <div class="form-group"><label class="form-label" for="smtp-user">Utente / Email SMTP</label><input type="text" id="smtp-user" class="form-input" placeholder="account@gmail.com"></div>
+                                    <div class="form-group"><label class="form-label" for="smtp-pass">Password / App Password</label><input type="password" id="smtp-pass" class="form-input" placeholder="Lascia vuoto per mantenere l'attuale"></div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-sm">Salva configurazione SMTP</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h2 class="card-title" style="margin-bottom: 8px;">Test invio email SMTP (Template HTML)</h2>
+                            <form id="form-email-test" style="display: flex; gap: 8px; max-width: 460px;">
+                                <input type="email" id="email-test-dest" class="form-input" placeholder="destinatario@email.it" required>
+                                <button type="submit" class="btn btn-primary btn-sm">Invia test</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
     </main>
+
+    <footer class="site-footer" style="padding: 24px 0;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.875rem; color: var(--muted);">
+            <p>&copy; 2025 Portale Arte & Cultura 360 - Progetto Museo Civico</p>
+            <div style="display: flex; gap: 16px;">
+                <a href="index.html" style="color: var(--text-secondary);">Eventi</a>
+                <a href="catalogo.html" style="color: var(--text-secondary);">Catalogo</a>
+                <a href="mie-prenotazioni.html" style="color: var(--text-secondary);">Prenotazioni</a>
+                <a href="admin.html" style="color: var(--text-secondary);">Operatore</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast-container"></div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="js/api.js"></script>
     <script src="js/admin.js"></script>
 </body>
