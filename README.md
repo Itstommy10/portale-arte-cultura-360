@@ -82,6 +82,6 @@ I 6 test automatici usano una transazione MySQL con rollback automatico, quindi 
 
 ## Documentazione tecnica
 
+- Indice completo documentazione e diagrammi: [`docs/README.md`](docs/README.md)
 - Specifiche complete degli endpoint REST: [`docs/api.md`](docs/api.md)
 - Scenari di test manuali (T01-T15): [`test/scenari.md`](test/scenari.md)
-- Diagrammi architetturali, UML ed E-R: cartella [`docs/diagrammi/`](docs/diagrammi/)
