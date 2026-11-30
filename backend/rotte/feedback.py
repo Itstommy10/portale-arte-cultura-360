@@ -1,4 +1,4 @@
-﻿from datetime import datetime
+from datetime import datetime
 
 from flask import Blueprint, jsonify, request, session
 from database import get_db, chiudi_db
