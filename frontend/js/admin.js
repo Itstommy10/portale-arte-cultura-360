@@ -660,8 +660,15 @@ function renderTabellaUtenti() {
         box.querySelectorAll('.th-sort-ut').forEach(function(th) {
             th.addEventListener('click', function() {
                 const c = this.dataset.col;
-                ordinaUt.dir = ordinaUt.col === c ? -ordinaUt.dir : 1;
-                ordinaUt.col = c;
+                if (ordinaUt.col !== c) {
+                    ordinaUt.col = c;
+                    ordinaUt.dir = 1;
+                } else if (ordinaUt.dir === 1) {
+                    ordinaUt.dir = -1;
+                } else {
+                    ordinaUt.col = null;
+                    ordinaUt.dir = 1;
+                }
                 aggiornaIconeOrdinamento(box, '.th-sort-ut', ordinaUt.col, ordinaUt.dir);
                 renderRigheUtenti();
             });

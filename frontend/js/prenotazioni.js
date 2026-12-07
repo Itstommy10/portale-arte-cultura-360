@@ -370,8 +370,15 @@ async function caricaMie() {
             contenitore.querySelectorAll('.th-sort-mie').forEach(function(th) {
                 th.addEventListener('click', function() {
                     const c = this.dataset.col;
-                    ordinaMie.dir = ordinaMie.col === c ? -ordinaMie.dir : 1;
-                    ordinaMie.col = c;
+                    if (ordinaMie.col !== c) {
+                        ordinaMie.col = c;
+                        ordinaMie.dir = 1;
+                    } else if (ordinaMie.dir === 1) {
+                        ordinaMie.dir = -1;
+                    } else {
+                        ordinaMie.col = null;
+                        ordinaMie.dir = 1;
+                    }
                     aggiornaIconeOrdinamento(contenitore, '.th-sort-mie', ordinaMie.col, ordinaMie.dir);
                     renderRigheMie();
                 });

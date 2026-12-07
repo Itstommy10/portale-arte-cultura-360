@@ -126,8 +126,15 @@ async function caricaOpere(testo) {
             contenitore.querySelectorAll('.th-sort-cat').forEach(function(th) {
                 th.addEventListener('click', function() {
                     const c = this.dataset.col;
-                    ordinaCat.dir = ordinaCat.col === c ? -ordinaCat.dir : 1;
-                    ordinaCat.col = c;
+                    if (ordinaCat.col !== c) {
+                        ordinaCat.col = c;
+                        ordinaCat.dir = 1;
+                    } else if (ordinaCat.dir === 1) {
+                        ordinaCat.dir = -1;
+                    } else {
+                        ordinaCat.col = null;
+                        ordinaCat.dir = 1;
+                    }
                     aggiornaIconeOrdinamento(contenitore, '.th-sort-cat', ordinaCat.col, ordinaCat.dir);
                     renderRigheCatalogo();
                 });
