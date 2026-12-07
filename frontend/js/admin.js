@@ -641,7 +641,7 @@ function renderTabellaUtenti() {
             '<th><span class="th-filter-wrap">Email <button type="button" class="th-filter-btn btn-pop-ut" data-col="email"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button></span></th>' +
             '<th>Telefono</th>' +
             '<th><span class="th-filter-wrap">Ruolo <button type="button" class="th-filter-btn btn-pop-ut" data-col="ruolo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button></span></th>' +
-            '<th><span class="th-filter-wrap"><span class="th-sort-ut" data-col="verificato" style="cursor: pointer;">Verificato &#8597;</span><button type="button" class="th-filter-btn btn-pop-ut" data-col="verificato"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button></span></th>' +
+            '<th><span class="th-filter-wrap"><span class="th-sort-ut" data-col="verificato" style="cursor: pointer;">Verificato</span><button type="button" class="th-filter-btn btn-pop-ut" data-col="verificato"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button></span></th>' +
             '<th>Iscritto il</th><th>Azioni</th>' +
             '</tr></thead><tbody id="tbody-utenti-admin"></tbody></table></div>';
 
@@ -662,9 +662,11 @@ function renderTabellaUtenti() {
                 const c = this.dataset.col;
                 ordinaUt.dir = ordinaUt.col === c ? -ordinaUt.dir : 1;
                 ordinaUt.col = c;
+                aggiornaIconeOrdinamento(box, '.th-sort-ut', ordinaUt.col, ordinaUt.dir);
                 renderRigheUtenti();
             });
         });
+        aggiornaIconeOrdinamento(box, '.th-sort-ut', ordinaUt.col, ordinaUt.dir);
     }
     renderRigheUtenti();
 }

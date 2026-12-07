@@ -347,10 +347,10 @@ async function caricaMie() {
         if (!contenitore.querySelector('#tbody-mie-pren')) {
             contenitore.innerHTML =
                 '<div class="card"><div class="table-container"><table class="table"><thead><tr>' +
-                '<th><span class="th-filter-wrap"><span class="th-sort-mie" data-col="titolo" style="cursor: pointer;">Evento &#8597;</span><button type="button" class="th-filter-btn btn-pop-mie" data-col="titolo" title="Filtra"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button></span></th>' +
-                '<th class="th-sort-mie" data-col="data_ora" style="cursor: pointer;">Data e ora &#8597;</th>' +
-                '<th class="th-sort-mie" data-col="numero_persone" style="cursor: pointer;">Persone &#8597;</th>' +
-                '<th><span class="th-filter-wrap"><span class="th-sort-mie" data-col="stato" style="cursor: pointer;">Stato &#8597;</span><button type="button" class="th-filter-btn btn-pop-mie" data-col="stato" title="Filtra"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button></span></th>' +
+                '<th><span class="th-filter-wrap"><span class="th-sort-mie" data-col="titolo" style="cursor: pointer;">Evento</span><button type="button" class="th-filter-btn btn-pop-mie" data-col="titolo" title="Filtra"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button></span></th>' +
+                '<th class="th-sort-mie" data-col="data_ora" style="cursor: pointer;">Data e ora</th>' +
+                '<th class="th-sort-mie" data-col="numero_persone" style="cursor: pointer;">Persone</th>' +
+                '<th><span class="th-filter-wrap"><span class="th-sort-mie" data-col="stato" style="cursor: pointer;">Stato</span><button type="button" class="th-filter-btn btn-pop-mie" data-col="stato" title="Filtra"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button></span></th>' +
                 '<th>Azioni</th>' +
                 '</tr></thead><tbody id="tbody-mie-pren"></tbody></table></div></div>' +
                 '<div id="pag-mie-pren" style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;"></div>';
@@ -372,9 +372,11 @@ async function caricaMie() {
                     const c = this.dataset.col;
                     ordinaMie.dir = ordinaMie.col === c ? -ordinaMie.dir : 1;
                     ordinaMie.col = c;
+                    aggiornaIconeOrdinamento(contenitore, '.th-sort-mie', ordinaMie.col, ordinaMie.dir);
                     renderRigheMie();
                 });
             });
+            aggiornaIconeOrdinamento(contenitore, '.th-sort-mie', ordinaMie.col, ordinaMie.dir);
         }
 
         contenitore.style.display = 'block';

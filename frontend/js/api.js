@@ -274,3 +274,19 @@ function apriPopupFiltroColonna(btn, valoriUnici, selezionati, onApplica) {
         });
     }, 10);
 }
+
+// Aggiorna le icone SVG di ordinamento (neutro, crescente, decrescente) sulle intestazioni di tabella
+function aggiornaIconeOrdinamento(contenitore, selettore, colAttiva, dir) {
+    const svgNeutro = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-left: 4px; opacity: 0.45;" aria-hidden="true"><path d="M7 15l5 5 5-5"/><path d="M7 9l5-5 5 5"/></svg>';
+    const svgAsc = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-left: 4px;" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
+    const svgDesc = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-left: 4px;" aria-hidden="true"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg>';
+    contenitore.querySelectorAll(selettore).forEach(function(el) {
+        let wrap = el.querySelector('.sort-ico-wrap');
+        if (!wrap) {
+            wrap = document.createElement('span');
+            wrap.className = 'sort-ico-wrap';
+            el.appendChild(wrap);
+        }
+        wrap.innerHTML = (el.dataset.col === colAttiva) ? (dir === 1 ? svgAsc : svgDesc) : svgNeutro;
+    });
+}

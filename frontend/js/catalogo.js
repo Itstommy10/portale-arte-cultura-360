@@ -103,10 +103,10 @@ async function caricaOpere(testo) {
         if (!contenitore.querySelector('#tbody-catalogo')) {
             contenitore.innerHTML =
                 '<div class="card"><div class="table-container"><table class="table"><thead><tr>' +
-                '<th><span class="th-filter-wrap"><span class="th-sort-cat" data-col="titolo" style="cursor: pointer;">Titolo &#8597;</span><button type="button" class="th-filter-btn btn-pop-cat" data-col="titolo" title="Filtra"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button></span></th>' +
-                '<th><span class="th-filter-wrap"><span class="th-sort-cat" data-col="autore" style="cursor: pointer;">Autore &#8597;</span><button type="button" class="th-filter-btn btn-pop-cat" data-col="autore" title="Filtra"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button></span></th>' +
-                '<th><span class="th-filter-wrap"><span class="th-sort-cat" data-col="anno" style="cursor: pointer;">Anno &#8597;</span><button type="button" class="th-filter-btn btn-pop-cat" data-col="anno" title="Filtra"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button></span></th>' +
-                '<th><span class="th-filter-wrap"><span class="th-sort-cat" data-col="sala" style="cursor: pointer;">Sala &#8597;</span><button type="button" class="th-filter-btn btn-pop-cat" data-col="sala" title="Filtra"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button></span></th>' +
+                '<th><span class="th-filter-wrap"><span class="th-sort-cat" data-col="titolo" style="cursor: pointer;">Titolo</span><button type="button" class="th-filter-btn btn-pop-cat" data-col="titolo" title="Filtra"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button></span></th>' +
+                '<th><span class="th-filter-wrap"><span class="th-sort-cat" data-col="autore" style="cursor: pointer;">Autore</span><button type="button" class="th-filter-btn btn-pop-cat" data-col="autore" title="Filtra"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button></span></th>' +
+                '<th><span class="th-filter-wrap"><span class="th-sort-cat" data-col="anno" style="cursor: pointer;">Anno</span><button type="button" class="th-filter-btn btn-pop-cat" data-col="anno" title="Filtra"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button></span></th>' +
+                '<th><span class="th-filter-wrap"><span class="th-sort-cat" data-col="sala" style="cursor: pointer;">Sala</span><button type="button" class="th-filter-btn btn-pop-cat" data-col="sala" title="Filtra"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button></span></th>' +
                 '<th style="width: 110px;">Scheda</th>' +
                 '</tr></thead><tbody id="tbody-catalogo"></tbody></table></div></div>' +
                 '<div id="pag-catalogo" style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;"></div>';
@@ -128,9 +128,11 @@ async function caricaOpere(testo) {
                     const c = this.dataset.col;
                     ordinaCat.dir = ordinaCat.col === c ? -ordinaCat.dir : 1;
                     ordinaCat.col = c;
+                    aggiornaIconeOrdinamento(contenitore, '.th-sort-cat', ordinaCat.col, ordinaCat.dir);
                     renderRigheCatalogo();
                 });
             });
+            aggiornaIconeOrdinamento(contenitore, '.th-sort-cat', ordinaCat.col, ordinaCat.dir);
         }
 
         contenitore.style.display = 'block';
