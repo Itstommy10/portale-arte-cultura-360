@@ -58,6 +58,7 @@ portale-arte-cultura-360/
   test/
     test_eventi.py      test pytest su modello Evento
     test_prenotazioni.py test pytest su modello Prenotazione
+    test_api.py         test pytest HTTP sulle rotte REST
     scenari.md          tabella dei test manuali eseguiti
   docs/
     api.md              documentazione completa degli endpoint REST
@@ -70,7 +71,7 @@ portale-arte-cultura-360/
 python -m pytest test -v
 ```
 
-I 6 test automatici usano una transazione MySQL con rollback automatico, quindi non modificano i dati di prova presenti nel database. I 15 scenari manuali verificati sul browser sono raccolti in [`test/scenari.md`](test/scenari.md).
+I 9 test automatici coprono i modelli MySQL (con transazione a rollback automatico, senza modificare i dati di prova) e le rotte HTTP tramite `test_client()`. I 15 scenari manuali verificati sul browser sono raccolti in [`test/scenari.md`](test/scenari.md).
 
 ## Anteprima dell'applicazione
 
