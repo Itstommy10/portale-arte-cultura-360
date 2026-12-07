@@ -217,6 +217,7 @@ function apriPopupFiltroColonna(btn, valoriUnici, selezionati, onApplica) {
     popup.style.left = Math.min(rect.left, window.innerWidth - 245) + 'px';
 
     let html = '<input type="search" id="cf-cerca" class="form-input" style="height: 30px; padding: 4px 8px; font-size: 0.8rem;" placeholder="Cerca valore...">';
+    html += '<button type="button" id="cf-solo-risultati" class="btn btn-ghost btn-sm" style="width: 100%; margin-top: 4px; font-size: 0.75rem;">Seleziona solo risultati</button>';
     html += '<div class="col-filter-list" id="cf-lista">';
     for (const v of valoriUnici) {
         const checked = (!selezionati || selezionati.length === 0 || selezionati.includes(v)) ? 'checked' : '';
@@ -237,6 +238,13 @@ function apriPopupFiltroColonna(btn, valoriUnici, selezionati, onApplica) {
         const q = this.value.toLowerCase().trim();
         popup.querySelectorAll('#cf-lista label').forEach(function(lbl) {
             lbl.style.display = lbl.dataset.val.includes(q) ? 'flex' : 'none';
+        });
+    });
+
+    popup.querySelector('#cf-solo-risultati').addEventListener('click', function() {
+        popup.querySelectorAll('#cf-lista label').forEach(function(lbl) {
+            const cb = lbl.querySelector('.cf-cb');
+            if (cb) cb.checked = (lbl.style.display !== 'none');
         });
     });
 
