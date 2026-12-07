@@ -248,7 +248,11 @@ function apriPopupFiltroColonna(btn, valoriUnici, selezionati, onApplica) {
 
     popup.querySelector('#cf-applica').addEventListener('click', function() {
         const scelti = [];
-        popup.querySelectorAll('.cf-cb:checked').forEach(function(cb) { scelti.push(cb.value); });
+        popup.querySelectorAll('#cf-lista label').forEach(function(lbl) {
+            if (lbl.style.display === 'none') return;
+            const cb = lbl.querySelector('.cf-cb');
+            if (cb && cb.checked) scelti.push(cb.value);
+        });
         const tuttiSelezionati = scelti.length === valoriUnici.length;
         if (tuttiSelezionati) {
             btn.classList.remove('attivo');

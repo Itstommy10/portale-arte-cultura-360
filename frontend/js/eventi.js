@@ -531,6 +531,7 @@ function setupEventListeners() {
     const heroSearch = document.getElementById('hero-search');
     const heroSearchBtn = document.getElementById('hero-search-btn');
     if (heroSearch) {
+        heroSearch.addEventListener('input', aggiornaListaEventi);
         heroSearch.addEventListener('keypress', function(e) {
             if (e.key === 'Enter') {
                 aggiornaListaEventi();

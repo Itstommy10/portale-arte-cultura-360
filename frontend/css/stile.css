@@ -437,6 +437,7 @@ h6 { font-size: var(--text-base); }
 /* Stile dei marker personalizzati sulla mappa Leaflet */
 .marker-cluster { background: var(--primary); border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: var(--text-sm); box-shadow: var(--shadow-lg); border: 3px solid white; }
 .custom-marker svg { width: 32px; height: 32px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+.leaflet-popup-content h1, .leaflet-popup-content h2, .leaflet-popup-content h3, .leaflet-popup-content h4, .leaflet-popup-content strong { color: #1e293b; }
 .mt-4 { margin-top: var(--space-4) !important; }
 .mb-4 { margin-bottom: var(--space-4) !important; }
 .block { display: block; }
